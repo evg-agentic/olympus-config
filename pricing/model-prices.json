@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-02",
   "sources": [
     {
       "name": "curated",
@@ -10,13 +10,13 @@
       "name": "langfuse",
       "repo": "langfuse/langfuse",
       "path": "worker/src/constants/default-model-prices.json",
-      "commit": "dacd72b0f0732e2d1e29523c2d8f0db9797ffd23"
+      "commit": "d4cb81da4064e814d8e4cc26980292b0c027c505"
     },
     {
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "701084179eb9ad2df7a233f869342397afd01f93"
+      "commit": "68f48c96e2c5772a3acd868157154f021eaaf8e1"
     }
   ],
   "models": [
@@ -2656,10 +2656,10 @@
     },
     {
       "id": "gpt-5-search-api",
-      "match": "(?i)^(openai/)?(gpt-5-search-api)$",
+      "match": "(?i)^(openai/)?(gpt-5-search-api(-2025-10-14)?)$",
       "unit": "mtok",
       "currency": "USD",
-      "source": "langfuse default-model-prices.json（2026-11-10）",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
       "examples": [
         "gpt-5-search-api"
       ],
@@ -2936,10 +2936,10 @@
     },
     {
       "id": "claude-haiku-4-5-20251001",
-      "match": "(?i)^(anthropic/)?(claude-haiku-4-5(-20251001)?|(eu\\.|us\\.|apac\\.|au\\.|jp\\.|global\\.)?anthropic\\.claude-haiku-4-5-20251001-v1:0|claude-4-5-haiku@20251001)$",
+      "match": "(?i)^(anthropic/)?(claude-haiku-4-5(-20251001)?|(eu\\.|us\\.|apac\\.|au\\.|jp\\.|global\\.)?anthropic\\.claude-haiku-4-5((-20251001)?-v1(:0)?)?|claude-haiku-4-5@20251001|claude-4-5-haiku@20251001)$",
       "unit": "mtok",
       "currency": "USD",
-      "source": "langfuse default-model-prices.json（2026-11-20）",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
       "examples": [
         "claude-haiku-4-5-20251001"
       ],
@@ -6477,7 +6477,7 @@
       "match": "(?i)^(google(ai)?/)?(gemini-4-argon)$",
       "unit": "mtok",
       "currency": "USD",
-      "source": "langfuse default-model-prices.json（2026-11-11）",
+      "source": "langfuse default-model-prices.json（2026-11-30）",
       "examples": [
         "gemini-4-argon"
       ],
@@ -6485,9 +6485,9 @@
         {
           "name": "标准",
           "rates": {
-            "input": 2.0,
-            "output": 10.0,
-            "cache_read": 0.1
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2
           }
         },
         {
@@ -6504,9 +6504,9 @@
             }
           ],
           "rates": {
-            "input": 3.6,
-            "output": 18.0,
-            "cache_read": 0.18
+            "input": 7.2,
+            "output": 36.0,
+            "cache_read": 0.36
           }
         }
       ]
@@ -6516,7 +6516,7 @@
       "match": "(?i)^(google(ai)?/)?(gemini-4-carbon)$",
       "unit": "mtok",
       "currency": "USD",
-      "source": "langfuse default-model-prices.json（2026-11-19）",
+      "source": "langfuse default-model-prices.json（2026-11-30）",
       "examples": [
         "gemini-4-carbon"
       ],
@@ -6524,9 +6524,9 @@
         {
           "name": "标准",
           "rates": {
-            "input": 2.0,
-            "output": 10.0,
-            "cache_read": 0.1
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2
           }
         },
         {
@@ -6543,9 +6543,9 @@
             }
           ],
           "rates": {
-            "input": 3.6,
-            "output": 18.0,
-            "cache_read": 0.18
+            "input": 7.2,
+            "output": 36.0,
+            "cache_read": 0.36
           }
         }
       ]
@@ -6875,6 +6875,1014 @@
       ]
     },
     {
+      "id": "gpt-4o-mini-transcribe",
+      "match": "(?i)^(openai/)?(gpt-4o-mini-transcribe(-2025-03-20|-2025-12-15)?)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-4o-mini-transcribe"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 1.25,
+            "output": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-4o-transcribe",
+      "match": "(?i)^(openai/)?(gpt-4o-transcribe)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-4o-transcribe"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 2.5,
+            "output": 10.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-4o-transcribe-diarize",
+      "match": "(?i)^(openai/)?(gpt-4o-transcribe-diarize)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-4o-transcribe-diarize"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 2.5,
+            "output": 10.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-4o-mini-tts",
+      "match": "(?i)^(openai/)?(gpt-4o-mini-tts(-2025-03-20|-2025-12-15)?)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-4o-mini-tts"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.6,
+            "output": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-realtime-2.1",
+      "match": "(?i)^(openai/)?(gpt-realtime-2\\.1)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-realtime-2.1"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 4.0,
+            "output": 24.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-realtime-2.1-mini",
+      "match": "(?i)^(openai/)?(gpt-realtime-2\\.1-mini)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-realtime-2.1-mini"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.6,
+            "output": 2.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-realtime-2",
+      "match": "(?i)^(openai/)?(gpt-realtime-2)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-realtime-2"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 4.0,
+            "output": 24.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-realtime-1.5",
+      "match": "(?i)^(openai/)?(gpt-realtime-1\\.5)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-realtime-1.5"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 4.0,
+            "output": 16.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-realtime",
+      "match": "(?i)^(openai/)?(gpt-realtime(-2025-08-28)?)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-realtime"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 4.0,
+            "output": 16.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-realtime-mini",
+      "match": "(?i)^(openai/)?(gpt-realtime-mini(-2025-10-06|-2025-12-15)?)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-realtime-mini"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.6,
+            "output": 2.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-image-2.6-sunburst",
+      "match": "(?i)^(openai/)?(gpt-image-2\\.6-sunburst)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-image-2.6-sunburst"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 5.0,
+            "output": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-image-2.6-flare",
+      "match": "(?i)^(openai/)?(gpt-image-2\\.6-flare)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-image-2.6-flare"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 5.0,
+            "output": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-image-2.5-sunburst",
+      "match": "(?i)^(openai/)?(gpt-image-2\\.5-sunburst(-2026-09-08)?)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-image-2.5-sunburst"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 5.0,
+            "output": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-image-2.5-flare",
+      "match": "(?i)^(openai/)?(gpt-image-2\\.5-flare(-2026-09-08)?)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-image-2.5-flare"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 5.0,
+            "output": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-image-2",
+      "match": "(?i)^(openai/)?(gpt-image-2(-2026-04-21)?)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-image-2"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 5.0,
+            "output": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "omni-moderation-latest",
+      "match": "(?i)^(openai/)?(omni-moderation-latest|omni-moderation-2024-09-26)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "omni-moderation-latest"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0,
+            "output": 0
+          },
+          "zero_reason": "langfuse 标为免费"
+        }
+      ]
+    },
+    {
+      "id": "chat-latest",
+      "match": "(?i)^(openai/)?(chat-latest)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "chat-latest"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 5.0,
+            "output": 30.0,
+            "cache_read": 0.5,
+            "cache_write_5m": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-astra-law",
+      "match": "(?i)^(openai/)?(gpt-6\\.2-astra-law)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-6.2-astra-law"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_write_5m": 10.0
+          }
+        },
+        {
+          "name": "长上下文 (>272K)",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 16.0,
+            "output": 60.0,
+            "cache_read": 0.8,
+            "cache_write_5m": 20.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-astra-law",
+      "match": "(?i)^(openai/)?(gpt-6-astra-law)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-6-astra-law"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 10.0,
+            "output": 50.0,
+            "cache_read": 1.0,
+            "cache_write_5m": 10.0
+          }
+        },
+        {
+          "name": "长上下文 (>272K)",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 20.0,
+            "output": 75.0,
+            "cache_read": 2.0,
+            "cache_write_5m": 20.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-astra-healthcare",
+      "match": "(?i)^(openai/)?(gpt-6\\.2-astra-healthcare)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-6.2-astra-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_write_5m": 10.0
+          }
+        },
+        {
+          "name": "fast/priority · 长上下文 (>272K)",
+          "priority": 30,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            },
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 32.0,
+            "output": 120.0,
+            "cache_read": 1.6,
+            "cache_write_5m": 40.0
+          }
+        },
+        {
+          "name": "fast/priority",
+          "priority": 20,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 16.0,
+            "output": 80.0,
+            "cache_read": 0.8,
+            "cache_write_5m": 20.0
+          }
+        },
+        {
+          "name": "长上下文 (>272K)",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 16.0,
+            "output": 60.0,
+            "cache_read": 0.8,
+            "cache_write_5m": 20.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-sol-healthcare",
+      "match": "(?i)^(openai/)?(gpt-6\\.2-sol-healthcare)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-6.2-sol-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.1,
+            "cache_write_5m": 2.5
+          }
+        },
+        {
+          "name": "fast/priority · 长上下文 (>272K)",
+          "priority": 30,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            },
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 8.0,
+            "output": 30.0,
+            "cache_read": 0.4,
+            "cache_write_5m": 10.0
+          }
+        },
+        {
+          "name": "fast/priority",
+          "priority": 20,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2,
+            "cache_write_5m": 5.0
+          }
+        },
+        {
+          "name": "长上下文 (>272K)",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 4.0,
+            "output": 15.0,
+            "cache_read": 0.2,
+            "cache_write_5m": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-astra-healthcare",
+      "match": "(?i)^(openai/)?(gpt-6-astra-healthcare)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-6-astra-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 10.0,
+            "output": 50.0,
+            "cache_read": 1.0,
+            "cache_write_5m": 10.0
+          }
+        },
+        {
+          "name": "fast/priority · 长上下文 (>272K)",
+          "priority": 30,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            },
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 40.0,
+            "output": 150.0,
+            "cache_read": 4.0,
+            "cache_write_5m": 40.0
+          }
+        },
+        {
+          "name": "fast/priority",
+          "priority": 20,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 20.0,
+            "output": 100.0,
+            "cache_read": 2.0,
+            "cache_write_5m": 20.0
+          }
+        },
+        {
+          "name": "长上下文 (>272K)",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 20.0,
+            "output": 75.0,
+            "cache_read": 2.0,
+            "cache_write_5m": 20.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.1-sol-healthcare",
+      "match": "(?i)^(openai/)?(gpt-6\\.1-sol-healthcare)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "gpt-6.1-sol-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.1,
+            "cache_write_5m": 2.0
+          }
+        },
+        {
+          "name": "fast/priority · 长上下文 (>272K)",
+          "priority": 30,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            },
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 8.0,
+            "output": 30.0,
+            "cache_read": 0.4,
+            "cache_write_5m": 8.0
+          }
+        },
+        {
+          "name": "fast/priority",
+          "priority": 20,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2,
+            "cache_write_5m": 4.0
+          }
+        },
+        {
+          "name": "长上下文 (>272K)",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 4.0,
+            "output": 15.0,
+            "cache_read": 0.2,
+            "cache_write_5m": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen4-max",
+      "match": "(?i)^qwen4-max$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen4-max"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 1.5,
+            "output": 4.5,
+            "cache_read": 0.075,
+            "cache_write_5m": 1.875,
+            "cache_write_1h": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen-vl-ocr",
+      "match": "(?i)^qwen-vl-ocr(-2025-11-20)?$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen-vl-ocr"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.07,
+            "output": 0.16
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen-mt-plus",
+      "match": "(?i)^qwen-mt-plus$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen-mt-plus"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 2.46,
+            "output": 7.37
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen-mt-flash",
+      "match": "(?i)^qwen-mt-flash$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen-mt-flash"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.16,
+            "output": 0.49
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen-mt-lite",
+      "match": "(?i)^qwen-mt-lite$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen-mt-lite"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.12,
+            "output": 0.36
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8-omni-flash",
+      "match": "(?i)^qwen3\\.8-omni-flash$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen3.8-omni-flash"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.15,
+            "output": 0.47,
+            "cache_read": 0.016
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8-2.4t-a95b",
+      "match": "(?i)^qwen3\\.8-2\\.4t-a95b$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen3.8-2.4t-a95b"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 2.0,
+            "output": 6.0,
+            "cache_read": 0.2,
+            "cache_write_5m": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8-27b",
+      "match": "(?i)^qwen3\\.8-27b$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen3.8-27b"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.5,
+            "output": 3.0,
+            "cache_read": 0.05,
+            "cache_write_5m": 0.625
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6-35b-a3b",
+      "match": "(?i)^qwen3\\.6-35b-a3b$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen3.6-35b-a3b"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.375,
+            "output": 2.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6-27b",
+      "match": "(?i)^qwen3\\.6-27b$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen3.6-27b"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.6,
+            "output": 3.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-397b-a17b",
+      "match": "(?i)^qwen3\\.5-397b-a17b$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen3.5-397b-a17b"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.6,
+            "output": 3.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-122b-a10b",
+      "match": "(?i)^qwen3\\.5-122b-a10b$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen3.5-122b-a10b"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.4,
+            "output": 3.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-27b",
+      "match": "(?i)^qwen3\\.5-27b$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen3.5-27b"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.3,
+            "output": 2.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-35b-a3b",
+      "match": "(?i)^qwen3\\.5-35b-a3b$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-01）",
+      "examples": [
+        "qwen3.5-35b-a3b"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.25,
+            "output": 2.0
+          }
+        }
+      ]
+    },
+    {
       "id": "openai-gpt-5-chat",
       "match": "(?i)^(openai/)?(gpt\\-5\\-chat|gpt\\-5\\-codex|gpt\\-5\\.1\\-codex|gpt\\-5\\.1\\-codex\\-max)$",
       "unit": "mtok",
@@ -6953,10 +7961,10 @@
         {
           "name": "标准",
           "rates": {
-            "input": 4.0,
-            "output": 20.0,
-            "cache_read": 0.4,
-            "cache_write_5m": 5.0
+            "input": 5.0,
+            "output": 30.0,
+            "cache_read": 0.5,
+            "cache_write_5m": 6.25
           }
         },
         {
@@ -6972,10 +7980,10 @@
             }
           ],
           "rates": {
-            "input": 2.0,
-            "output": 10.0,
-            "cache_read": 0.2,
-            "cache_write_5m": 2.5
+            "input": 2.5,
+            "output": 15.0,
+            "cache_read": 0.25,
+            "cache_write_5m": 3.125
           }
         },
         {
@@ -6991,10 +7999,10 @@
             }
           ],
           "rates": {
-            "input": 8.0,
-            "output": 40.0,
-            "cache_read": 0.8,
-            "cache_write_5m": 10.0
+            "input": 10.0,
+            "output": 60.0,
+            "cache_read": 1.0,
+            "cache_write_5m": 12.5
           }
         },
         {
@@ -7008,10 +8016,10 @@
             }
           ],
           "rates": {
-            "input": 8.0,
-            "output": 30.0,
-            "cache_read": 0.8,
-            "cache_write_5m": 10.0
+            "input": 10.0,
+            "output": 45.0,
+            "cache_read": 1.0,
+            "cache_write_5m": 12.5
           }
         },
         {
@@ -7032,10 +8040,10 @@
             }
           ],
           "rates": {
-            "input": 4.0,
-            "output": 15.0,
-            "cache_read": 0.4,
-            "cache_write_5m": 5.0
+            "input": 5.0,
+            "output": 22.5,
+            "cache_read": 0.5,
+            "cache_write_5m": 6.25
           }
         },
         {
@@ -7056,10 +8064,10 @@
             }
           ],
           "rates": {
-            "input": 16.0,
-            "output": 60.0,
-            "cache_read": 1.6,
-            "cache_write_5m": 20.0
+            "input": 20.0,
+            "output": 90.0,
+            "cache_read": 2.0,
+            "cache_write_5m": 25.0
           }
         }
       ]
@@ -7119,392 +8127,6 @@
             "output": 75.0,
             "cache_read": 2.0,
             "cache_write_5m": 25.0
-          }
-        }
-      ]
-    },
-    {
-      "id": "openai-gpt-6-astra-law",
-      "match": "(?i)^(openai/)?(gpt\\-6\\-astra\\-law)$",
-      "unit": "mtok",
-      "currency": "USD",
-      "source": "litellm model_prices_and_context_window.json（openai/）",
-      "examples": [
-        "gpt-6-astra-law"
-      ],
-      "tiers": [
-        {
-          "name": "标准",
-          "rates": {
-            "input": 10.0,
-            "output": 50.0,
-            "cache_read": 1.0
-          }
-        },
-        {
-          "name": "长上下文 >272K",
-          "priority": 10,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            }
-          ],
-          "rates": {
-            "input": 20.0,
-            "output": 75.0,
-            "cache_read": 2.0
-          }
-        }
-      ]
-    },
-    {
-      "id": "openai-gpt-6.2-astra-law",
-      "match": "(?i)^(openai/)?(gpt\\-6\\.2\\-astra\\-law)$",
-      "unit": "mtok",
-      "currency": "USD",
-      "source": "litellm model_prices_and_context_window.json（openai/）",
-      "examples": [
-        "gpt-6.2-astra-law"
-      ],
-      "tiers": [
-        {
-          "name": "标准",
-          "rates": {
-            "input": 8.0,
-            "output": 40.0,
-            "cache_read": 0.4,
-            "cache_write_5m": 10.0
-          }
-        },
-        {
-          "name": "长上下文 >272K",
-          "priority": 10,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            }
-          ],
-          "rates": {
-            "input": 16.0,
-            "output": 60.0,
-            "cache_read": 0.8,
-            "cache_write_5m": 20.0
-          }
-        }
-      ]
-    },
-    {
-      "id": "openai-gpt-6.2-astra-healthcare",
-      "match": "(?i)^(openai/)?(gpt\\-6\\.2\\-astra\\-healthcare)$",
-      "unit": "mtok",
-      "currency": "USD",
-      "source": "litellm model_prices_and_context_window.json（openai/）",
-      "examples": [
-        "gpt-6.2-astra-healthcare"
-      ],
-      "tiers": [
-        {
-          "name": "标准",
-          "rates": {
-            "input": 8.0,
-            "output": 40.0,
-            "cache_read": 0.4,
-            "cache_write_5m": 10.0
-          }
-        },
-        {
-          "name": "priority",
-          "priority": 10,
-          "when": [
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 16.0,
-            "output": 80.0,
-            "cache_read": 0.8
-          }
-        },
-        {
-          "name": "长上下文 >272K",
-          "priority": 20,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            }
-          ],
-          "rates": {
-            "input": 16.0,
-            "output": 60.0,
-            "cache_read": 0.8,
-            "cache_write_5m": 20.0
-          }
-        },
-        {
-          "name": "长上下文 >272K · priority",
-          "priority": 30,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            },
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 32.0,
-            "output": 120.0,
-            "cache_read": 1.6
-          }
-        }
-      ]
-    },
-    {
-      "id": "openai-gpt-6.2-sol-healthcare",
-      "match": "(?i)^(openai/)?(gpt\\-6\\.2\\-sol\\-healthcare)$",
-      "unit": "mtok",
-      "currency": "USD",
-      "source": "litellm model_prices_and_context_window.json（openai/）",
-      "examples": [
-        "gpt-6.2-sol-healthcare"
-      ],
-      "tiers": [
-        {
-          "name": "标准",
-          "rates": {
-            "input": 2.0,
-            "output": 10.0,
-            "cache_read": 0.1,
-            "cache_write_5m": 2.5
-          }
-        },
-        {
-          "name": "priority",
-          "priority": 10,
-          "when": [
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 4.0,
-            "output": 20.0,
-            "cache_read": 0.2
-          }
-        },
-        {
-          "name": "长上下文 >272K",
-          "priority": 20,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            }
-          ],
-          "rates": {
-            "input": 4.0,
-            "output": 15.0,
-            "cache_read": 0.2,
-            "cache_write_5m": 5.0
-          }
-        },
-        {
-          "name": "长上下文 >272K · priority",
-          "priority": 30,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            },
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 8.0,
-            "output": 30.0,
-            "cache_read": 0.4
-          }
-        }
-      ]
-    },
-    {
-      "id": "openai-gpt-6-astra-healthcare",
-      "match": "(?i)^(openai/)?(gpt\\-6\\-astra\\-healthcare)$",
-      "unit": "mtok",
-      "currency": "USD",
-      "source": "litellm model_prices_and_context_window.json（openai/）",
-      "examples": [
-        "gpt-6-astra-healthcare"
-      ],
-      "tiers": [
-        {
-          "name": "标准",
-          "rates": {
-            "input": 10.0,
-            "output": 50.0,
-            "cache_read": 1.0
-          }
-        },
-        {
-          "name": "priority",
-          "priority": 10,
-          "when": [
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 20.0,
-            "output": 100.0,
-            "cache_read": 2.0
-          }
-        },
-        {
-          "name": "长上下文 >272K",
-          "priority": 20,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            }
-          ],
-          "rates": {
-            "input": 20.0,
-            "output": 75.0,
-            "cache_read": 2.0
-          }
-        },
-        {
-          "name": "长上下文 >272K · priority",
-          "priority": 30,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            },
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 40.0,
-            "output": 150.0,
-            "cache_read": 4.0
-          }
-        }
-      ]
-    },
-    {
-      "id": "openai-gpt-6.1-sol-healthcare",
-      "match": "(?i)^(openai/)?(gpt\\-6\\.1\\-sol\\-healthcare)$",
-      "unit": "mtok",
-      "currency": "USD",
-      "source": "litellm model_prices_and_context_window.json（openai/）",
-      "examples": [
-        "gpt-6.1-sol-healthcare"
-      ],
-      "tiers": [
-        {
-          "name": "标准",
-          "rates": {
-            "input": 2.0,
-            "output": 10.0,
-            "cache_read": 0.1
-          }
-        },
-        {
-          "name": "priority",
-          "priority": 10,
-          "when": [
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 4.0,
-            "output": 20.0,
-            "cache_read": 0.2
-          }
-        },
-        {
-          "name": "长上下文 >272K",
-          "priority": 20,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            }
-          ],
-          "rates": {
-            "input": 4.0,
-            "output": 15.0,
-            "cache_read": 0.2
-          }
-        },
-        {
-          "name": "长上下文 >272K · priority",
-          "priority": 30,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            },
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 8.0,
-            "output": 30.0,
-            "cache_read": 0.4
           }
         }
       ]
