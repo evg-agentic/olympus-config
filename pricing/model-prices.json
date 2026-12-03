@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "sources": [
     {
       "name": "curated",
@@ -10,13 +10,13 @@
       "name": "langfuse",
       "repo": "langfuse/langfuse",
       "path": "worker/src/constants/default-model-prices.json",
-      "commit": "d4cb81da4064e814d8e4cc26980292b0c027c505"
+      "commit": "04833ed433bebb3f5ad6eaf8fc116c5a905738e6"
     },
     {
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "68f48c96e2c5772a3acd868157154f021eaaf8e1"
+      "commit": "8b384e443c24941570d01b5879a42a490cd90523"
     }
   ],
   "models": [
@@ -4687,7 +4687,7 @@
       "match": "(?i)^(openai/)?(gpt-5.6-sol)$",
       "unit": "mtok",
       "currency": "USD",
-      "source": "langfuse default-model-prices.json（2026-09-25）",
+      "source": "langfuse default-model-prices.json（2026-12-02）",
       "examples": [
         "gpt-5.6-sol"
       ],
@@ -4695,10 +4695,10 @@
         {
           "name": "标准",
           "rates": {
-            "input": 4.0,
-            "output": 20.0,
-            "cache_read": 0.4,
-            "cache_write_5m": 5.0
+            "input": 5.0,
+            "output": 30.0,
+            "cache_read": 0.5,
+            "cache_write_5m": 6.25
           }
         },
         {
@@ -4720,10 +4720,10 @@
             }
           ],
           "rates": {
-            "input": 16.0,
-            "output": 60.0,
-            "cache_read": 1.6,
-            "cache_write_5m": 20.0
+            "input": 20.0,
+            "output": 90.0,
+            "cache_read": 2.0,
+            "cache_write_5m": 25.0
           }
         },
         {
@@ -4744,10 +4744,10 @@
             }
           ],
           "rates": {
-            "input": 4.0,
-            "output": 15.0,
-            "cache_read": 0.4,
-            "cache_write_5m": 5.0
+            "input": 5.0,
+            "output": 22.5,
+            "cache_read": 0.5,
+            "cache_write_5m": 6.25
           }
         },
         {
@@ -4764,10 +4764,10 @@
             }
           ],
           "rates": {
-            "input": 8.0,
-            "output": 40.0,
-            "cache_read": 0.8,
-            "cache_write_5m": 10.0
+            "input": 10.0,
+            "output": 60.0,
+            "cache_read": 1.0,
+            "cache_write_5m": 12.5
           }
         },
         {
@@ -4783,10 +4783,10 @@
             }
           ],
           "rates": {
-            "input": 2.0,
-            "output": 10.0,
-            "cache_read": 0.2,
-            "cache_write_5m": 2.5
+            "input": 2.5,
+            "output": 15.0,
+            "cache_read": 0.25,
+            "cache_write_5m": 3.125
           }
         },
         {
@@ -4800,10 +4800,10 @@
             }
           ],
           "rates": {
-            "input": 8.0,
-            "output": 30.0,
-            "cache_read": 0.8,
-            "cache_write_5m": 10.0
+            "input": 10.0,
+            "output": 45.0,
+            "cache_read": 1.0,
+            "cache_write_5m": 12.5
           }
         }
       ]
