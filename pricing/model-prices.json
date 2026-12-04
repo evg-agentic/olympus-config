@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "sources": [
     {
       "name": "curated",
@@ -10,13 +10,13 @@
       "name": "langfuse",
       "repo": "langfuse/langfuse",
       "path": "worker/src/constants/default-model-prices.json",
-      "commit": "04833ed433bebb3f5ad6eaf8fc116c5a905738e6"
+      "commit": "54b484f3568575ebdc240fe9b74a0b47e9a66817"
     },
     {
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "8b384e443c24941570d01b5879a42a490cd90523"
+      "commit": "c2cc04fc36d934e61ef48bb1978611263267d10e"
     }
   ],
   "models": [
@@ -3169,7 +3169,7 @@
       "match": "(?i)^((anthropic/)?claude-opus-4-8|(eu\\.|us\\.|apac\\.|au\\.|jp\\.|global\\.)?anthropic\\.claude-opus-4-8(-v1(:0)?)?)$",
       "unit": "mtok",
       "currency": "USD",
-      "source": "langfuse default-model-prices.json（2026-11-20）",
+      "source": "langfuse default-model-prices.json（2026-12-04）",
       "examples": [
         "claude-opus-4-8"
       ],
@@ -3182,26 +3182,6 @@
             "cache_read": 0.5,
             "cache_write_5m": 6.25,
             "cache_write_1h": 10.0
-          }
-        },
-        {
-          "name": "fast/priority",
-          "priority": 10,
-          "when": [
-            {
-              "service_tier": {
-                "in": [
-                  "fast"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 10.0,
-            "output": 50.0,
-            "cache_read": 1.0,
-            "cache_write_5m": 12.5,
-            "cache_write_1h": 20.0
           }
         }
       ]
