@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "sources": [
     {
       "name": "curated",
@@ -10,13 +10,13 @@
       "name": "langfuse",
       "repo": "langfuse/langfuse",
       "path": "worker/src/constants/default-model-prices.json",
-      "commit": "54b484f3568575ebdc240fe9b74a0b47e9a66817"
+      "commit": "cc7d8dc6b8aebb4c27f2f054a7eeb1402f947cf9"
     },
     {
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "c2cc04fc36d934e61ef48bb1978611263267d10e"
+      "commit": "809e51e09b1907d96e2ea2a1edc93ceb563f6f70"
     }
   ],
   "models": [
@@ -3404,10 +3404,10 @@
     },
     {
       "id": "claude-opus-5",
-      "match": "(?i)^((anthropic\\/)?claude-opus-5|(eu\\.|us\\.|apac\\.|au\\.|jp\\.|global\\.)?anthropic\\.claude-opus-5(-v1(:0)?)?)$",
+      "match": "(?i)^((anthropic\\/)?claude-opus-5|(global\\.)?anthropic\\.claude-opus-5(-v1(:0)?)?)$",
       "unit": "mtok",
       "currency": "USD",
-      "source": "langfuse default-model-prices.json（2026-11-20）",
+      "source": "langfuse default-model-prices.json（2026-12-04）",
       "examples": [
         "claude-opus-5"
       ],
@@ -3446,10 +3446,10 @@
     },
     {
       "id": "claude-opus-5-5",
-      "match": "(?i)^((anthropic\\/)?claude-opus-5-5|(eu\\.|us\\.|apac\\.|au\\.|jp\\.|global\\.)?anthropic\\.claude-opus-5-5(-v1(:0)?)?)$",
+      "match": "(?i)^((anthropic\\/)?claude-opus-5-5|(global\\.)?anthropic\\.claude-opus-5-5(-v1(:0)?)?)$",
       "unit": "mtok",
       "currency": "USD",
-      "source": "langfuse default-model-prices.json（2026-11-20）",
+      "source": "langfuse default-model-prices.json（2026-12-04）",
       "examples": [
         "claude-opus-5-5"
       ],
@@ -3476,6 +3476,28 @@
               }
             }
           ],
+          "rates": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_write_5m": 10.0,
+            "cache_write_1h": 16.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5-5-fast",
+      "match": "(?i)^(anthropic\\/)?claude-opus-5-5-fast$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-04）",
+      "examples": [
+        "claude-opus-5-5-fast"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
           "rates": {
             "input": 8.0,
             "output": 40.0,
