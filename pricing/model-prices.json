@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-07",
   "sources": [
     {
       "name": "curated",
@@ -10,13 +10,13 @@
       "name": "langfuse",
       "repo": "langfuse/langfuse",
       "path": "worker/src/constants/default-model-prices.json",
-      "commit": "cc7d8dc6b8aebb4c27f2f054a7eeb1402f947cf9"
+      "commit": "1821636f907edf0629b3a1721cbd7d8865f60f0e"
     },
     {
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "809e51e09b1907d96e2ea2a1edc93ceb563f6f70"
+      "commit": "dd2fdfc0ee0bf46acdf2024f6d70a6c23a7e4821"
     }
   ],
   "models": [
@@ -5526,7 +5526,7 @@
       "match": "(?i)^(openai/)?(gpt-6-cyber)$",
       "unit": "mtok",
       "currency": "USD",
-      "source": "langfuse default-model-prices.json（2026-11-10）",
+      "source": "langfuse default-model-prices.json（2026-12-06）",
       "examples": [
         "gpt-6-cyber"
       ],
@@ -5554,7 +5554,7 @@
             "input": 40.0,
             "output": 150.0,
             "cache_read": 4.0,
-            "cache_write_5m": 40.0
+            "cache_write_5m": 50.0
           }
         }
       ]
