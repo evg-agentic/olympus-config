@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "sources": [
     {
       "name": "curated",
@@ -10,13 +10,13 @@
       "name": "langfuse",
       "repo": "langfuse/langfuse",
       "path": "worker/src/constants/default-model-prices.json",
-      "commit": "c633a99bafdea6bc6936357057ebec6f5fa4bada"
+      "commit": "370bd76bf28d92c9b7140832dc3c3f97a812aa39"
     },
     {
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "e3d23d8baefe87adfa165742812fe21aacde1ba9"
+      "commit": "343ab6a568a4d18fea10dcbc9dceedcc00d31f91"
     }
   ],
   "models": [
@@ -5101,6 +5101,89 @@
       ]
     },
     {
+      "id": "gpt-6.3-astra",
+      "match": "(?i)^(openai/)?(gpt-6\\.3-astra)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-12）",
+      "examples": [
+        "gpt-6.3-astra"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_write_5m": 10.0
+          }
+        },
+        {
+          "name": "fast/priority · 长上下文 (>272K)",
+          "priority": 30,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            },
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 32.0,
+            "output": 120.0,
+            "cache_read": 1.6,
+            "cache_write_5m": 40.0
+          }
+        },
+        {
+          "name": "fast/priority",
+          "priority": 20,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast",
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 16.0,
+            "output": 80.0,
+            "cache_read": 0.8,
+            "cache_write_5m": 20.0
+          }
+        },
+        {
+          "name": "长上下文 (>272K)",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 16.0,
+            "output": 60.0,
+            "cache_read": 0.8,
+            "cache_write_5m": 20.0
+          }
+        }
+      ]
+    },
+    {
       "id": "gpt-6.2-astra",
       "match": "(?i)^(openai/)?(gpt-6\\.2-astra)$",
       "unit": "mtok",
@@ -8134,87 +8217,6 @@
       ]
     },
     {
-      "id": "openai-gpt-6.3-astra",
-      "match": "(?i)^(openai/)?(gpt\\-6\\.3\\-astra)$",
-      "unit": "mtok",
-      "currency": "USD",
-      "source": "litellm model_prices_and_context_window.json（openai/）",
-      "examples": [
-        "gpt-6.3-astra"
-      ],
-      "tiers": [
-        {
-          "name": "标准",
-          "rates": {
-            "input": 8.0,
-            "output": 40.0,
-            "cache_read": 0.4,
-            "cache_write_5m": 10.0
-          }
-        },
-        {
-          "name": "priority",
-          "priority": 10,
-          "when": [
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 16.0,
-            "output": 80.0,
-            "cache_read": 0.8,
-            "cache_write_5m": 20.0
-          }
-        },
-        {
-          "name": "长上下文 >272K",
-          "priority": 20,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            }
-          ],
-          "rates": {
-            "input": 16.0,
-            "output": 60.0,
-            "cache_read": 0.8,
-            "cache_write_5m": 20.0
-          }
-        },
-        {
-          "name": "长上下文 >272K · priority",
-          "priority": 30,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            },
-            {
-              "service_tier": {
-                "in": [
-                  "priority"
-                ]
-              }
-            }
-          ],
-          "rates": {
-            "input": 32.0,
-            "output": 120.0,
-            "cache_read": 1.6,
-            "cache_write_5m": 40.0
-          }
-        }
-      ]
-    },
-    {
       "id": "xai-grok-4.3",
       "match": "(?i)^(xai/)?(grok\\-4\\.3|grok\\-4\\.20|grok\\-4\\.20\\-0309|grok\\-4\\.3\\-latest|grok\\-4\\.20\\-reasoning|grok\\-4\\.20\\-multi\\-agent|grok\\-4\\.20\\-non\\-reasoning|grok\\-4\\.20\\-0309\\-reasoning)$",
       "unit": "mtok",
@@ -8701,14 +8703,15 @@
     },
     {
       "id": "zai-glm-5.1",
-      "match": "(?i)^(zai/)?(glm\\-5\\.1|glm\\-5\\.2|glm\\-5\\.3)$",
+      "match": "(?i)^(zai/)?(glm\\-5\\.1|glm\\-5\\.2|glm\\-5\\.3|glm\\-5\\.4)$",
       "unit": "mtok",
       "currency": "USD",
       "source": "litellm model_prices_and_context_window.json（zai/）",
       "examples": [
         "glm-5.1",
         "glm-5.2",
-        "glm-5.3"
+        "glm-5.3",
+        "glm-5.4"
       ],
       "tiers": [
         {
