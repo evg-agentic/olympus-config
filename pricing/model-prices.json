@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-16",
   "sources": [
     {
       "name": "curated",
@@ -16,7 +16,7 @@
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "343ab6a568a4d18fea10dcbc9dceedcc00d31f91"
+      "commit": "d872220c16f0ffcbfce694767e8666aca069f7b9"
     }
   ],
   "models": [
@@ -8212,6 +8212,247 @@
             "output": 75.0,
             "cache_read": 2.0,
             "cache_write_5m": 25.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-luna-healthcare",
+      "match": "(?i)^(openai/)?(gpt\\-6\\-luna\\-healthcare)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "litellm model_prices_and_context_window.json（openai/）",
+      "examples": [
+        "gpt-6-luna-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.1,
+            "output": 0.5,
+            "cache_read": 0.01,
+            "cache_write_5m": 0.125
+          }
+        },
+        {
+          "name": "priority",
+          "priority": 10,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 0.2,
+            "output": 1.0,
+            "cache_read": 0.02,
+            "cache_write_5m": 0.25
+          }
+        },
+        {
+          "name": "长上下文 >272K",
+          "priority": 20,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 0.2,
+            "output": 0.75,
+            "cache_read": 0.02,
+            "cache_write_5m": 0.25
+          }
+        },
+        {
+          "name": "长上下文 >272K · priority",
+          "priority": 30,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            },
+            {
+              "service_tier": {
+                "in": [
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 0.4,
+            "output": 1.5,
+            "cache_read": 0.04,
+            "cache_write_5m": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6.1-terra-healthcare",
+      "match": "(?i)^(openai/)?(gpt\\-6\\.1\\-terra\\-healthcare)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "litellm model_prices_and_context_window.json（openai/）",
+      "examples": [
+        "gpt-6.1-terra-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 1.0,
+            "output": 5.0,
+            "cache_read": 0.05,
+            "cache_write_5m": 1.25
+          }
+        },
+        {
+          "name": "priority",
+          "priority": 10,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.1,
+            "cache_write_5m": 2.5
+          }
+        },
+        {
+          "name": "长上下文 >272K",
+          "priority": 20,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 2.0,
+            "output": 7.5,
+            "cache_read": 0.1,
+            "cache_write_5m": 2.5
+          }
+        },
+        {
+          "name": "长上下文 >272K · priority",
+          "priority": 30,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            },
+            {
+              "service_tier": {
+                "in": [
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 4.0,
+            "output": 15.0,
+            "cache_read": 0.2,
+            "cache_write_5m": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6.3-astra-healthcare",
+      "match": "(?i)^(openai/)?(gpt\\-6\\.3\\-astra\\-healthcare)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "litellm model_prices_and_context_window.json（openai/）",
+      "examples": [
+        "gpt-6.3-astra-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_write_5m": 10.0
+          }
+        },
+        {
+          "name": "priority",
+          "priority": 10,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 16.0,
+            "output": 80.0,
+            "cache_read": 0.8
+          }
+        },
+        {
+          "name": "长上下文 >272K",
+          "priority": 20,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 16.0,
+            "output": 60.0,
+            "cache_read": 0.8,
+            "cache_write_5m": 20.0
+          }
+        },
+        {
+          "name": "长上下文 >272K · priority",
+          "priority": 30,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            },
+            {
+              "service_tier": {
+                "in": [
+                  "priority"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 32.0,
+            "output": 120.0,
+            "cache_read": 1.6
           }
         }
       ]
