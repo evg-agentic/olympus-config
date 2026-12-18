@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-18",
   "sources": [
     {
       "name": "curated",
@@ -16,7 +16,7 @@
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "d872220c16f0ffcbfce694767e8666aca069f7b9"
+      "commit": "8e2c9bcec8237a24aa21311477a5e31021b75835"
     }
   ],
   "models": [
@@ -9423,6 +9423,48 @@
             "input": 0.7,
             "output": 2.1,
             "cache_read": 0.07
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistral-mistral-5-flash",
+      "match": "(?i)^(mistral/)?(mistral\\-5\\-flash|mistral\\-5\\-0\\-flash)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "litellm model_prices_and_context_window.json（mistral/）",
+      "examples": [
+        "mistral-5-flash",
+        "mistral-5-0-flash"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.21,
+            "output": 0.6,
+            "cache_read": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistral-mistral-5-nano",
+      "match": "(?i)^(mistral/)?(mistral\\-5\\-nano|mistral\\-5\\-0\\-nano)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "litellm model_prices_and_context_window.json（mistral/）",
+      "examples": [
+        "mistral-5-nano",
+        "mistral-5-0-nano"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 0.105,
+            "output": 0.3,
+            "cache_read": 0.0125
           }
         }
       ]
