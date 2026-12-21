@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-21",
   "sources": [
     {
       "name": "curated",
@@ -10,13 +10,13 @@
       "name": "langfuse",
       "repo": "langfuse/langfuse",
       "path": "worker/src/constants/default-model-prices.json",
-      "commit": "370bd76bf28d92c9b7140832dc3c3f97a812aa39"
+      "commit": "a713d39476ef6b624fae7b772d5bdcc6b0084fac"
     },
     {
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "8e2c9bcec8237a24aa21311477a5e31021b75835"
+      "commit": "985e8504153499d75cd1471405c24eb947c64166"
     }
   ],
   "models": [
@@ -6709,6 +6709,63 @@
             "input": 2.7,
             "output": 13.5,
             "cache_read": 0.135
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-helium",
+      "match": "(?i)^(google(ai)?/)?(gemini-helium)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-20）",
+      "examples": [
+        "gemini-helium"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 1.5,
+            "output": 7.5,
+            "cache_read": 0.075
+          }
+        },
+        {
+          "name": "priority",
+          "priority": 20,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "priority",
+                  "ON_DEMAND_PRIORITY"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 2.7,
+            "output": 13.5,
+            "cache_read": 0.135
+          }
+        },
+        {
+          "name": "flex",
+          "priority": 10,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "flex"
+                ]
+              }
+            }
+          ],
+          "rates": {
+            "input": 0.75,
+            "output": 3.75,
+            "cache_read": 0.0375
           }
         }
       ]
