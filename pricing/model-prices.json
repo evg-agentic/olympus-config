@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "sources": [
     {
       "name": "curated",
@@ -10,13 +10,13 @@
       "name": "langfuse",
       "repo": "langfuse/langfuse",
       "path": "worker/src/constants/default-model-prices.json",
-      "commit": "a713d39476ef6b624fae7b772d5bdcc6b0084fac"
+      "commit": "607db50278b4c2db78984c5294602425980e1efe"
     },
     {
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "985e8504153499d75cd1471405c24eb947c64166"
+      "commit": "d72be3331a65d61fbbc286a91ffda9a44a1deb56"
     }
   ],
   "models": [
@@ -3403,6 +3403,28 @@
       ]
     },
     {
+      "id": "claude-sonnet-5-6",
+      "match": "(?i)^((anthropic\\/)?claude-sonnet-5-6|(eu\\.|us\\.|apac\\.|au\\.|jp\\.|in\\.|ca\\.|global\\.)?anthropic\\.claude-sonnet-5-6(-v1(:0)?)?)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-21）",
+      "examples": [
+        "claude-sonnet-5-6"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.1,
+            "cache_write_5m": 2.5,
+            "cache_write_1h": 4.0
+          }
+        }
+      ]
+    },
+    {
       "id": "claude-opus-5",
       "match": "(?i)^((anthropic\\/)?claude-opus-5|(global\\.)?anthropic\\.claude-opus-5(-v1(:0)?)?)$",
       "unit": "mtok",
@@ -3498,6 +3520,48 @@
       "tiers": [
         {
           "name": "标准",
+          "rates": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_write_5m": 10.0,
+            "cache_write_1h": 16.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5-6",
+      "match": "(?i)^((anthropic\\/)?claude-opus-5-6|(eu\\.|us\\.|apac\\.|au\\.|jp\\.|in\\.|ca\\.|global\\.)?anthropic\\.claude-opus-5-6(-v1(:0)?)?)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-21）",
+      "examples": [
+        "claude-opus-5-6"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2,
+            "cache_write_5m": 5.0,
+            "cache_write_1h": 8.0
+          }
+        },
+        {
+          "name": "fast/priority",
+          "priority": 10,
+          "when": [
+            {
+              "service_tier": {
+                "in": [
+                  "fast"
+                ]
+              }
+            }
+          ],
           "rates": {
             "input": 8.0,
             "output": 40.0,
@@ -8510,6 +8574,82 @@
             "input": 32.0,
             "output": 120.0,
             "cache_read": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6.3-astra-law",
+      "match": "(?i)^(openai/)?(gpt\\-6\\.3\\-astra\\-law)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "litellm model_prices_and_context_window.json（openai/）",
+      "examples": [
+        "gpt-6.3-astra-law"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_write_5m": 10.0
+          }
+        },
+        {
+          "name": "长上下文 >272K",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 16.0,
+            "output": 60.0,
+            "cache_read": 0.8,
+            "cache_write_5m": 20.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6.2-cyber",
+      "match": "(?i)^(openai/)?(gpt\\-6\\.2\\-cyber)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "litellm model_prices_and_context_window.json（openai/）",
+      "examples": [
+        "gpt-6.2-cyber"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 40.0,
+            "output": 200.0,
+            "cache_read": 2.0,
+            "cache_write_5m": 50.0
+          }
+        },
+        {
+          "name": "长上下文 >272K",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 80.0,
+            "output": 300.0,
+            "cache_read": 4.0,
+            "cache_write_5m": 100.0
           }
         }
       ]
