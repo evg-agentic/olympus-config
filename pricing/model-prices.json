@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "sources": [
     {
       "name": "curated",
@@ -16,7 +16,7 @@
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "d72be3331a65d61fbbc286a91ffda9a44a1deb56"
+      "commit": "3b0d4146c60668efcb0a1872eca20d36d4354a8f"
     }
   ],
   "models": [
@@ -9542,12 +9542,13 @@
     },
     {
       "id": "mistral-deepseek-v4-1-flash-1017",
-      "match": "(?i)^(mistral/)?(deepseek\\-v4\\-1\\-flash\\-1017)$",
+      "match": "(?i)^(mistral/)?(deepseek\\-v4\\-1\\-flash\\-1017|deepseek\\-v4\\-1\\-flash\\-1214)$",
       "unit": "mtok",
       "currency": "USD",
       "source": "litellm model_prices_and_context_window.json（mistral/）",
       "examples": [
-        "deepseek-v4-1-flash-1017"
+        "deepseek-v4-1-flash-1017",
+        "deepseek-v4-1-flash-1214"
       ],
       "tiers": [
         {
