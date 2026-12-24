@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "sources": [
     {
       "name": "curated",
@@ -10,13 +10,13 @@
       "name": "langfuse",
       "repo": "langfuse/langfuse",
       "path": "worker/src/constants/default-model-prices.json",
-      "commit": "607db50278b4c2db78984c5294602425980e1efe"
+      "commit": "ffb6e8ebeb62a3b9f309b8e4d9765d255e7130d4"
     },
     {
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "3b0d4146c60668efcb0a1872eca20d36d4354a8f"
+      "commit": "2b96ebb43e3ab0ab828987d53a78c567ee1f759f"
     }
   ],
   "models": [
@@ -5707,6 +5707,44 @@
       ]
     },
     {
+      "id": "gpt-6.2-cyber",
+      "match": "(?i)^(openai/)?(gpt-6\\.2-cyber)$",
+      "unit": "mtok",
+      "currency": "USD",
+      "source": "langfuse default-model-prices.json（2026-12-23）",
+      "examples": [
+        "gpt-6.2-cyber"
+      ],
+      "tiers": [
+        {
+          "name": "标准",
+          "rates": {
+            "input": 40.0,
+            "output": 200.0,
+            "cache_read": 2.0,
+            "cache_write_5m": 50.0
+          }
+        },
+        {
+          "name": "长上下文 (>272K)",
+          "priority": 10,
+          "when": [
+            {
+              "input_tokens": {
+                "gt": 272000
+              }
+            }
+          ],
+          "rates": {
+            "input": 80.0,
+            "output": 300.0,
+            "cache_read": 4.0,
+            "cache_write_5m": 100.0
+          }
+        }
+      ]
+    },
+    {
       "id": "gpt-6-sol",
       "match": "(?i)^(openai/)?(gpt-6-sol)$",
       "unit": "mtok",
@@ -8612,44 +8650,6 @@
             "output": 60.0,
             "cache_read": 0.8,
             "cache_write_5m": 20.0
-          }
-        }
-      ]
-    },
-    {
-      "id": "openai-gpt-6.2-cyber",
-      "match": "(?i)^(openai/)?(gpt\\-6\\.2\\-cyber)$",
-      "unit": "mtok",
-      "currency": "USD",
-      "source": "litellm model_prices_and_context_window.json（openai/）",
-      "examples": [
-        "gpt-6.2-cyber"
-      ],
-      "tiers": [
-        {
-          "name": "标准",
-          "rates": {
-            "input": 40.0,
-            "output": 200.0,
-            "cache_read": 2.0,
-            "cache_write_5m": 50.0
-          }
-        },
-        {
-          "name": "长上下文 >272K",
-          "priority": 10,
-          "when": [
-            {
-              "input_tokens": {
-                "gt": 272000
-              }
-            }
-          ],
-          "rates": {
-            "input": 80.0,
-            "output": 300.0,
-            "cache_read": 4.0,
-            "cache_write_5m": 100.0
           }
         }
       ]
