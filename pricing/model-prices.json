@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-31",
   "sources": [
     {
       "name": "curated",
@@ -16,7 +16,7 @@
       "name": "litellm",
       "repo": "BerriAI/litellm",
       "path": "model_prices_and_context_window.json",
-      "commit": "3812dbc0776a3e6e4a187c38eaaa90276f8317c4"
+      "commit": "d6d629101a9d739ca75de4135f997ea46afc57d4"
     }
   ],
   "models": [
@@ -9390,6 +9390,7 @@
       "unit": "mtok",
       "currency": "USD",
       "source": "litellm model_prices_and_context_window.json（mistral/）",
+      "note": "厂商已于 2026-12-31 退役，保留最后的官方价，供仍上报该名字的调用计价。",
       "examples": [
         "codestral-2508",
         "codestral-latest",
